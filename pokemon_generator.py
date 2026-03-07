@@ -21,8 +21,6 @@ def generateDexNum():
     return num
 
 
-
-
 def pokeName(dexNum):
     """This uses the dex number generated and makes a call to the api for the pokemon info"""
     url = f"https://pokeapi.co/api/v2/pokemon/{dexNum}"
@@ -33,31 +31,40 @@ def pokeName(dexNum):
 
     data = response.json()
     dataGenus = responseSpec.json()
-    #print(data["name"].title())
-    #print()
+
     pokemonName = data["name"]
     pokeDexNum = data["id"]
     print(pokemonName.title(), f"#{pokeDexNum}")
 
-    #print(f"The {dataGenus['genera'][7]['genus']}") #some dont have the 7th index
-    #check = dataGenus.get('genera', {}).get('genus')
-    #print(f"check {check}")
+    genusResult = genusSearch(dataGenus)
+    print(f"The {genusResult}")
 
-    #this loops searches for the genus name of the pokemon in english
-    for info in dataGenus["genera"]:
-        #print(dataGenus['genera'][7])
-        #print(info)
+    pokemonType(data)
+
+
+def genusSearch(pokeData):
+    for info in pokeData["genera"]:
         if info["language"]["name"] == "en":
-            #print("In da loop")
-            word = info['genus']
-            print(f"The {word}")
-        #break
+            species = info['genus']
+            #print(f"da {word}")
+    return species
 
-    #return pokemonName
+def pokemonType(pokeData):
+    typing = []
+    for info in pokeData["types"]:
+        word = info["type"]["name"]
+        typing.append(word)
+
+    pokeType = " & ".join(typing) + " type"
+    print(pokeType.title())
+
+
+#def pokemonCall():
+
+#this is just to test
 i = 0
 while i < 7:
     dexNum = generateDexNum()
-    #print(dexNum)
-    print(f"hi: {dexlist}")
     pokeName(dexNum)
+    print()
     i+= 1
