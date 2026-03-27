@@ -41,6 +41,7 @@ def pokeName(dexNum):
 
 def genusSearch(pokeData):
     """THis searches through the list to return the pokemon species"""
+    species = ''
     for info in pokeData["genera"]:
         if info["language"]["name"] == "en":
             species = info['genus']
@@ -57,10 +58,20 @@ def pokemonType(pokeData):
     pokeType = " & ".join(typing) + " type"
     return pokeType
 
+def pokeSprite(pokedata):
+    """This takes the data from the api and returns the pokemon sprite"""
+    shiny_roll = randint(0,3)
+    if shiny_roll == 3:
+        sprite = pokedata["sprites"]["front_shiny"]
+        print("Shiny!") #just to test, to remove later
+    else:
+        sprite = pokedata["sprites"]["front_default"]
+
+    print(f"this is the sprite url: {sprite}")
+    return sprite
+
 
 #this is just to test
-
-
 def pokeMaker():
 
     return pokeName(generateDexNum())
@@ -72,11 +83,13 @@ def pokeDict():
     dexNum = generateDexNum()
     data = api_poke(dexNum)
     dataGenus = api_species(dexNum)
+    spriteData = api_poke(dexNum)
 
     pokemonName = data["name"]
     pokeDexNum = data["id"]
 
     genusResult = genusSearch(dataGenus)
+    sprite = pokeSprite(spriteData)
 
     pokeType = pokemonType(data)
 
@@ -84,6 +97,7 @@ def pokeDict():
         "dexNum" : pokeDexNum,
         "name" : pokemonName.title(),
         "genus": genusResult,
-        "type" : pokeType.title()
+        "type" : pokeType.title(),
+        "sprite": sprite
     }
     return pokemon
